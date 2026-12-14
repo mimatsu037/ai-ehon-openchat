@@ -131,6 +131,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
         @keyframes shimmer {
             100% { transform: translateX(100%); }
         }
+
+        /* Keep the number fixed and reflow the complete instruction as one text column. */
+        .step-instruction {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            align-items: start;
+        }
+        .step-instruction-copy {
+            min-inline-size: 0;
+            overflow-wrap: anywhere;
+        }
+        .step-instruction-copy .jp-unit {
+            max-inline-size: 100%;
+            white-space: normal;
+        }
     </style>
     <script>
         tailwind.config = {
@@ -146,6 +161,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
             }
         }
     </script>
+    <style>
+        .prompt-card { position:relative; }
+        .prompt-disclosure > summary { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:56px; padding-right:122px; padding-left:14px; list-style:none; cursor:pointer; }
+        .prompt-disclosure > summary::-webkit-details-marker { display:none; }
+        .prompt-disclosure > summary:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
+        .prompt-chevron { display:block; flex:0 0 9px; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin-right:3px; }
+        .prompt-disclosure[open] .prompt-chevron { transform:rotate(225deg); }
+        .prompt-card > .prompt-copy { position:absolute; top:6px; right:8px; min-height:44px; padding-inline:10px; white-space:nowrap; }
+        .prompt-disclosure [id^="prompt"] { overflow-wrap:anywhere; line-break:strict; }
+    </style>
+    <style>
+        #top { line-break: strict; }
+        .jp-unit { display:inline-block; max-inline-size:100%; white-space:nowrap; vertical-align:baseline; }
+        @media (max-width:340px) { .jp-unit { white-space:normal; } }
+        .jp-unit:has(wbr) { white-space:normal; }
+    </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white">
 
@@ -163,18 +194,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <p class="text-gray-600 font-semibold mb-2 text-sm sm:text-base">
-                絵心も文才もいらない、完全未経験から始める
+                <span class="jp-unit">絵心も文才もいらない、</span><span class="jp-unit">完全未経験から始める</span>
             </p>
 
             <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-4 text-gray-800">
                 <span class="block text-primary mb-1">
-                    AI絵本のはじめ方ガイド
+                    <span class="jp-unit">AI絵本の</span><span class="jp-unit">はじめ方ガイド</span>
                 </span>
                 <span class="block text-lg sm:text-xl mt-2 text-gray-600 font-bold">＋コピペで使えるプロンプト</span>
             </h1>
 
             <p class="text-sm text-gray-700 font-medium mb-8 bg-white/80 py-2 px-4 rounded-xl inline-block shadow-sm">
-                ＼ 在庫リスク0で、<br class="sm:hidden">あなたの絵本をAmazonに並べる ／
+                ＼ 在庫リスク0で、<br class="sm:hidden"><span class="jp-unit">あなたの絵本を</span><span class="jp-unit">Amazonに並べる ／</span>
             </p>
 
             <a href="https://www.instagram.com/mina_ai_fukugyo/" rel="noopener noreferrer" target="_blank" class="flex items-center justify-center bg-white p-3 rounded-2xl shadow-sm border border-orange-100 hover:shadow-md transition-shadow max-w-sm mx-auto group">
@@ -190,6 +221,45 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </a>
         </header>
 
+        <section id="line-benefits" aria-labelledby="line-benefits-title" class="py-10 px-6 bg-[#FEF6F3] text-center border-t border-brand-light">
+            <div class="bg-white p-5 rounded-3xl shadow-md border border-brand-light">
+                <span class="text-[10px] font-bold text-brand-deep tracking-wider block mb-1"><span class="jp-unit">ノウハウを凝縮した</span><span class="jp-unit">限定デジタルブック</span></span>
+                <h2 id="line-benefits-title" class="serif-title text-lg font-extrabold text-brand-dark leading-snug mb-1">『AIマネタイズの教科書』</h2>
+                <p class="text-xs text-gray-600 mb-4">公式LINEで無料プレゼント中🎁</p>
+                <div class="mb-5"><a href="https://mimatsu037.github.io/line-link/" target="_blank" rel="noopener noreferrer" aria-label="公式LINEでAIマネタイズの教科書を無料で受け取る" style="display:block;border-radius:16px;overflow:hidden;">
+                    <img src="assets/line-benefits-cta.jpg" alt="AIマネタイズの教科書｜公式LINEで無料で受け取る" style="display:block;width:100%;height:auto;" decoding="async">
+                </a></div>
+                <div class="text-left bg-brand-peach/50 p-4 rounded-2xl border border-brand-light space-y-3 mb-5">
+                    <p class="text-xs font-bold text-brand-deep text-center mb-1 pb-2 border-b border-dashed border-brand-light">
+                        📖 教科書の中身を少しだけご紹介！
+                    </p>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-brand-accent">💎</span>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第一章:</strong> <span class="jp-unit">いま一番始めやすい</span><span class="jp-unit">AIマネタイズ手法</span></p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-brand-accent">💎</span>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第二章:</strong> ChatGPT収益化プロンプト</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-brand-accent">💎</span>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第三章:</strong> AIマネタイズ神テンプレート</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-brand-accent">💎</span>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第四章:</strong> <span class="jp-unit">マネタイズのための</span><span class="jp-unit">生成AIツール3選</span></p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-brand-accent">💎</span>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第五章:</strong> AI×SNSで収益を生むリアル事例</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-brand-dark"><span class="jp-unit">希望者には</span><span class="jp-unit">「AI収益化サポート会」もご案内。</span></p>
+            </div>
+        </section>
+
         <section class="py-12 px-6">
             <div class="bg-blue-50/50 rounded-3xl p-6 border border-blue-100 relative">
                 <div class="absolute -top-4 -left-2 text-4xl animate-float">🛀🫧</div>
@@ -201,35 +271,33 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <ul class="space-y-4 mb-6">
                     <li class="flex items-start bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
                         <span class="text-2xl mr-3 shrink-0">😰</span>
-                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed">スーパーの買い物で値上げにため息。<br><strong>毎月のやりくりがしんどい…</strong></span>
+                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed"><span class="jp-unit">スーパーの買い物で</span><span class="jp-unit">値上げにため息。</span><br><strong><span class="jp-unit">毎月のやりくりが</span><span class="jp-unit">しんどい…</span></strong></span>
                     </li>
                     <li class="flex items-start bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
                         <span class="text-2xl mr-3 shrink-0">😰</span>
-                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed">「子どもの将来の選択肢を広げたい」でも、<br><strong>働きに出るまとまった時間はない</strong></span>
+                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed"><span class="jp-unit">「子どもの将来の</span><span class="jp-unit">選択肢を広げたい」でも、</span><strong><span class="jp-unit">働きに出る</span><span class="jp-unit">まとまった時間はない</span></strong></span>
                     </li>
                     <li class="flex items-start bg-white p-4 rounded-2xl shadow-sm border border-gray-50">
                         <span class="text-2xl mr-3 shrink-0">😰</span>
-                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed">在宅ワークに興味はあるけど、<br><strong>特別なスキルがないから無理</strong>だと思っている</span>
+                        <span class="text-gray-700 text-sm sm:text-base leading-relaxed"><span class="jp-unit">在宅ワークに</span><span class="jp-unit">興味はあるけど、</span><strong><span class="jp-unit">特別なスキルが</span><span class="jp-unit">ないから無理</span></strong>だと思っている</span>
                     </li>
                 </ul>
 
                 <p class="text-gray-600 text-sm mb-6 leading-relaxed">
-                    物価は上がるのに、使えるお金は増えない。<br>
-                    変わりたいと願いつつ、忙しさに追われて<br><span class="font-bold text-gray-800">「何も変わらないまま1年が過ぎる」</span>…<br>
-                    実はこれ、一番もったいない状態なんです。
+                    <span class="jp-unit">物価は上がるのに、</span><span class="jp-unit">使えるお金は増えない。</span><br>
+                    <span class="jp-unit">変わりたいと願いつつ、</span><span class="jp-unit">忙しさに追われて</span><span class="font-bold text-gray-800"><span class="jp-unit">「何も変わらないまま</span><span class="jp-unit">1年が過ぎる」…</span></span><br>
+                    <span class="jp-unit">実はこれ、</span><span class="jp-unit">一番もったいない</span><span class="jp-unit">状態なんです。</span>
                 </p>
 
                 <div class="bg-white border-2 border-primary/20 rounded-2xl p-5 text-center relative overflow-hidden">
                     <div class="absolute -right-4 -bottom-4 text-6xl opacity-10">📖</div>
                     <p class="font-bold text-gray-800 mb-2 relative z-10">
                         そのお悩み<br>
-                        <span class="text-primary text-xl inline-block mt-1">「AI絵本販売」</span><br>で解決できます！✊
+                        <span class="jp-unit"><span class="text-primary text-xl inline-block mt-1">「AI絵本販売」</span>で</span><span class="jp-unit">解決できます！✊</span>
                     </p>
                     <p class="text-sm text-gray-600 relative z-10">
                         絵もお話もAIにおまかせ。<br>
-                        未経験からでも<br>
-                        子どもの寝かしつけ後の<strong class="text-primary">30分</strong>で<br>
-                        1冊仕上げられちゃうんです。
+                        <span class="jp-unit">未経験からでも</span><span class="jp-unit">子どもの寝かしつけ後の</span><span class="jp-unit"><strong class="text-primary">30分</strong>で1冊</span><span class="jp-unit">仕上げられちゃうんです。</span>
                     </p>
                 </div>
             </div>
@@ -246,10 +314,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <p class="text-center text-gray-700 mb-8 leading-relaxed">
-                実際にAmazonを見てみると、<br>
-                <strong class="highlight-marker">AIで作られた絵本</strong>がずらりと並び、<br class="sm:hidden">
-                レビューがしっかりついている本も<br>
-                たくさんあります。
+                <span class="jp-unit">実際にAmazonを</span><span class="jp-unit">見てみると、</span><strong class="highlight-marker"><span class="jp-unit">AIで作られた絵本</span></strong><span class="jp-unit">がずらりと並び、</span><span class="jp-unit">レビューがしっかり</span><span class="jp-unit">ついている本も</span><span class="jp-unit">たくさんあります。</span>
             </p>
 
             <div class="max-w-[280px] mx-auto mb-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
@@ -278,9 +343,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
             <div class="text-center bg-accent/10 p-4 rounded-xl border border-accent/20">
                 <p class="text-sm text-gray-700 font-medium">
-                    印刷・在庫・発送は<strong class="font-bold">すべてAmazon任せ</strong>。<br>
-                    自宅に在庫を抱えないから、<span class="font-bold text-red-500">育児中でも無理なく続けられる</span>スタイルです。<br>
-                    気になる方は、早めに情報を集めておくのがおすすめです。
+                    印刷・在庫・発送は<span class="jp-unit"><strong class="font-bold">すべてAmazon任せ</strong>。</span><br>
+                    <span class="jp-unit">自宅に在庫を</span><span class="jp-unit">抱えないから、</span><span class="font-bold text-red-500"><span class="jp-unit">育児中でも</span><span class="jp-unit">無理なく続けられる</span></span>スタイルです。<br>
+                    <span class="jp-unit">気になる方は、</span><span class="jp-unit">早めに情報を集めておくのが</span><span class="jp-unit">おすすめです。</span>
                 </p>
             </div>
         </section>
@@ -316,25 +381,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="text-center">
                     <span class="step-number text-4xl font-black block mb-1">STEP 1</span>
                     <h2 class="text-2xl font-bold text-gray-800 flex items-center justify-center">
-                        <span class="text-3xl mr-2">📝</span> ChatGPTで<br>
-                        絵本シナリオを作る
+                        <span class="text-3xl mr-2">📝</span> <span><span class="jp-unit">ChatGPTで</span><span class="jp-unit">絵本シナリオを作る</span></span>
                     </h2>
                 </div>
             </div>
 
             <p class="text-gray-600 text-center mb-6 text-sm">
-                【】3か所を埋めて送るだけで、<br>1冊分の絵本シナリオが一気に完成します！
+                <span class="jp-unit">【】の3か所を埋めて、</span><span class="jp-unit">まず10ページの</span><span class="jp-unit">試作を作ります。</span><br><span class="jp-unit">紙の本にする場合は、</span><span class="jp-unit">STEP 3で本文の</span><span class="jp-unit">ページ数を調整します。</span>
             </p>
 
-            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg mb-4 relative">
-                <div class="bg-gray-700 px-4 py-3 flex justify-between items-center border-b border-gray-600">
-                    <span class="text-xs font-bold text-gray-300 flex items-center"><span class="mr-1">✨</span> コピペOKプロンプト</span>
-                    <button onclick="copyPrompt('prompt1')" class="text-xs bg-primary/80 hover:bg-primary text-white px-4 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        コピーする
-                    </button>
-                </div>
-                <div class="p-5 overflow-x-auto text-sm text-gray-200 font-mono leading-relaxed whitespace-pre-wrap" id="prompt1">あなたは子どもたちの心を掴むプロの絵本作家です。
+            <div class="prompt-card mb-4">
+            <details class="prompt-disclosure bg-gray-800 rounded-2xl overflow-hidden shadow-lg relative">
+                <summary class="bg-gray-700 px-4 py-3 border-b border-gray-600 text-sm font-bold text-gray-100">
+                    <span>絵本シナリオのプロンプト</span><span class="prompt-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="p-5 break-words text-sm text-gray-200 font-mono leading-relaxed whitespace-pre-wrap" id="prompt1">あなたは子どもたちの心を掴むプロの絵本作家です。
 以下の条件をもとに、3〜6歳向けの絵本シナリオを1冊分作成してください。
 
 【テーマ】：◯◯（例：友達との仲直り）
@@ -346,12 +407,17 @@ Check your Browserslist config to be sure that your targets are set up correctly
 2. 構成内容：各ページに「ページ内容（視覚的な情景描写）」と「本文（読み聞かせ用のセリフ・地の文）」を記載してください。
 3. 文体：小さな子どもがすんなり理解できる、リズム感のあるやさしい言葉を選んでください。
 4. ラスト：読み終わった後に、あたたかく優しい気持ちになれるエンディングにしてください。</div>
+            </details>
+                    <button onclick="copyPrompt('prompt1')" class="prompt-copy text-xs bg-primary/80 hover:bg-primary text-white px-4 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        コピーする
+                    </button>
             </div>
 
             <div class="mt-4 flex bg-yellow-50 p-4 rounded-xl border border-yellow-100 items-start">
                 <span class="text-2xl mr-3">🌻</span>
                 <p class="text-sm text-gray-700 leading-relaxed">
-                    <strong>アドバイス：</strong><br>テーマは「友情・勇気・親子愛・自分らしさ」など身近な感情にすると、レビューが伸びやすくなります！
+                    <strong>テーマに迷ったら：</strong><br><span class="jp-unit">「ごめんねを伝える」</span><span class="jp-unit">「はじめてのおつかい」など、</span><span class="jp-unit">子どもが想像しやすい</span><span class="jp-unit">場面をひとつ</span><span class="jp-unit">選んでみてください。</span>
                 </p>
             </div>
         </section>
@@ -361,27 +427,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="text-center">
                     <span class="step-number text-4xl font-black block mb-1">STEP 2</span>
                     <h2 class="text-2xl font-bold text-gray-800 flex items-center justify-center">
-                        <span class="text-3xl mr-2">🎨</span> イラスト生成プロンプトを<br>
-                        作る
+                        <span class="text-3xl mr-2">🎨</span> <span><span class="jp-unit">イラスト生成</span><span class="jp-unit">プロンプトを作る</span></span>
                     </h2>
                 </div>
             </div>
 
             <p class="text-gray-600 text-center mb-6 text-sm">
                 同じチャットで続けて送るだけ。<br>
-                「英語なんて書けないよ」という方も、<br>
-                ここはChatGPT任せでOKです✨
+                <span class="jp-unit">「英語なんて書けないよ」</span><span class="jp-unit">という方も、</span><span class="jp-unit">ここはChatGPT任せで</span><span class="jp-unit">OKです✨</span>
             </p>
 
-            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-lg mb-4">
-                <div class="bg-gray-700 px-4 py-3 flex justify-between items-center border-b border-gray-600">
-                    <span class="text-xs font-bold text-gray-300 flex items-center"><span class="mr-1">✨</span> コピペOKプロンプト</span>
-                    <button onclick="copyPrompt('prompt2')" class="text-xs bg-primary/80 hover:bg-primary text-white px-4 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        コピーする
-                    </button>
-                </div>
-                <div class="p-5 overflow-x-auto text-sm text-gray-200 font-mono leading-relaxed whitespace-pre-wrap" id="prompt2">先ほど作成した絵本シナリオをもとに、ChatGPT（DALL-E 3）で絵本の画像を生成するためのプロンプト（指示文）を全10ページ分作成してください。
+            <div class="prompt-card mb-4">
+            <details class="prompt-disclosure bg-gray-800 rounded-2xl overflow-hidden shadow-lg">
+                <summary class="bg-gray-700 px-4 py-3 border-b border-gray-600 text-sm font-bold text-gray-100">
+                    <span>イラスト生成のプロンプト</span><span class="prompt-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="p-5 break-words text-sm text-gray-200 font-mono leading-relaxed whitespace-pre-wrap" id="prompt2">先ほど作成した絵本シナリオをもとに、ChatGPT（DALL-E 3）で絵本の画像を生成するためのプロンプト（指示文）を全10ページ分作成してください。
 
 【条件】
 1. アスペクト比：
@@ -396,13 +457,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
 4. 出力フォーマット：
    - ページごとに「日本語の場面概要」と「ChatGPTに入力する英語プロンプト」を対にして出力してください。</div>
+            </details>
+                    <button onclick="copyPrompt('prompt2')" class="prompt-copy text-xs bg-primary/80 hover:bg-primary text-white px-4 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        コピーする
+                    </button>
             </div>
 
             <div class="mt-4 text-center bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
                 <p class="text-sm text-gray-700 font-medium">
-                    「キャラクターを固定して」と指示しないと、<br>
-                    ページごとに<strong class="text-primary">別キャラ</strong>になってしまうので<br>
-                    要注意です🎨
+                    <span class="jp-unit">まず主人公の</span><span class="jp-unit">見本を1枚作ります。</span><br>次のページを作るときも、<strong class="text-primary"><span class="jp-unit">同じ見本画像と</span><span class="jp-unit">キャラの説明</span></strong><span class="jp-unit">を添えて、</span><span class="jp-unit">場面だけ</span><span class="jp-unit">変えていきます🎨</span>
                 </p>
             </div>
         </section>
@@ -418,29 +482,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <p class="text-gray-600 text-center mb-6 text-sm">
-                シナリオとイラストがそろったら、<br>
-                Canvaでページを組み立てていきます。
+                <span class="jp-unit">シナリオとイラストが</span><span class="jp-unit">そろったら、</span><span class="jp-unit">Canvaでページを</span><span class="jp-unit">組み立てていきます。</span>
             </p>
 
             <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
                 <ol class="space-y-3 text-sm text-gray-700">
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">1.</span>Canvaで「カスタムサイズ」を選び、Amazon KDP推奨サイズ（21×21cm）で新規作成</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">2.</span>表紙ページを作る（タイトル＋メイン挿絵）</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">3.</span>各ページに挿絵を配置し、その下にシナリオのテキストを置く</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">4.</span>最後のページに「おわり」とあたたかい一言を添える</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">5.</span>全ページが揃ったら、PDF形式（印刷用）でダウンロード</li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">1.</span><span class="step-instruction-copy"><span class="jp-unit">先にKDPで</span><span class="jp-unit">本のサイズと</span><span class="jp-unit">裁ち落とし</span><span class="jp-unit">（絵を紙の端まで入れるか）</span><span class="jp-unit">を決め、</span><span class="jp-unit">Canvaの</span><span class="jp-unit">「カスタムサイズ」に</span><span class="jp-unit">合わせる</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">2.</span><span class="step-instruction-copy"><span class="jp-unit">本文と表紙は</span><span class="jp-unit">別ファイルにする。</span><br><span class="jp-unit">紙の表紙はKDPの</span><span class="jp-unit">テンプレートで、</span><span class="jp-unit">表・背・裏を</span><span class="jp-unit">1枚にまとめる</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">3.</span><span class="step-instruction-copy"><span class="jp-unit">各ページに挿絵を</span><span class="jp-unit">配置し、</span><span class="jp-unit">その下に</span><span class="jp-unit">シナリオのテキストを置く</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">4.</span><span class="step-instruction-copy"><span class="jp-unit">最後のページに</span><span class="jp-unit">「おわり」と</span><span class="jp-unit">あたたかい一言を添える</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">5.</span><span class="step-instruction-copy"><span class="jp-unit">本文と表紙を、</span><span class="jp-unit">それぞれ</span><span class="jp-unit">「PDF（印刷）」で保存する</span></span></li>
                 </ol>
             </div>
 
             <div class="mt-4 flex bg-yellow-50 p-4 rounded-xl border border-yellow-100 items-start">
                 <span class="text-2xl mr-3">🌻</span>
                 <p class="text-sm text-gray-700 leading-relaxed">
-                    文字は丸ゴシック系フォントでフォントサイズ24pt以上、余白を3割以上確保すると絵本らしい仕上がりになります。
+                    <span class="jp-unit">短いカラー絵本を</span><span class="jp-unit">紙で出す例：</span><strong><span class="jp-unit">20.96×20.96cm、</span><span class="jp-unit">プレミアムカラー、</span><span class="jp-unit">本文24ページから。</span></strong><br><span class="jp-unit">この判型の標準カラーは</span><span class="jp-unit">72ページからです。</span><br><span class="jp-unit">表紙は本文の</span><span class="jp-unit">ページ数には入りません。</span><br><a class="underline text-primary" href="https://kdp.amazon.co.jp/ja_JP/help/topic/G201857950" target="_blank" rel="noopener noreferrer">KDPの判型・ページ数を見る</a> ・ <a class="underline text-primary" href="https://kdp.amazon.co.jp/ja_JP/cover-templates" target="_blank" rel="noopener noreferrer"><span class="jp-unit">表紙テンプレートを作る</span></a>
                 </p>
             </div>
 
             <div class="mt-8">
-                <p class="text-center text-sm font-bold text-gray-700 mb-3">📖 実際に完成した絵本はこちら</p>
+                <p class="text-center text-sm font-bold text-gray-700 mb-3">📖 制作例｜ぺんぺんの絵本（抜粋）</p>
                 <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-3 -mx-6 px-6" style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">
                     <img src="assets/book_page_1.jpg" class="snap-center shrink-0 w-60 h-60 object-cover rounded-2xl shadow-md border border-gray-100" alt="ぺんぺんのはじめてのおつかい ページ1" loading="lazy">
                     <img src="assets/book_page_2.jpg" class="snap-center shrink-0 w-60 h-60 object-cover rounded-2xl shadow-md border border-gray-100" alt="ぺんぺんのはじめてのおつかい ページ2" loading="lazy">
@@ -464,54 +527,54 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <p class="text-gray-600 text-center mb-6 text-sm">
-                PDFができたら、いよいよAmazonへ出品です。
+                <span class="jp-unit">PDFができたら、</span><span class="jp-unit">いよいよAmazonへ</span><span class="jp-unit">出品です。</span>
             </p>
 
             <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm mb-6">
                 <ol class="space-y-3 text-sm text-gray-700">
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">1.</span>Amazon KDP（Kindle Direct Publishing）のアカウントを作成</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">2.</span>「ペーパーバック」を選択</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">3.</span>本のタイトル・著者名・カテゴリーを入力</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">4.</span>作ったPDFと表紙画像をアップロード</li>
-                    <li class="flex items-start"><span class="font-bold text-primary mr-2">5.</span>価格設定（参考：1,000〜1,500円）のうえ出版申請</li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">1.</span><span class="step-instruction-copy"><a class="underline text-primary" href="https://kdp.amazon.co.jp/" target="_blank" rel="noopener noreferrer">Amazon KDP</a>でアカウントを作成</span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">2.</span><span class="step-instruction-copy">「ペーパーバック」を選択</span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">3.</span><span class="step-instruction-copy"><span class="jp-unit">本のタイトル・著者名・</span><span class="jp-unit">カテゴリーを入力</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">4.</span><span class="step-instruction-copy"><span class="jp-unit">本文PDFと表紙PDFを</span><span class="jp-unit">別々にアップロードし、</span><span class="jp-unit">印刷プレビューアーで</span><span class="jp-unit">文字・余白・ページ順を</span><span class="jp-unit">確認</span></span></li>
+                    <li class="step-instruction"><span class="font-bold text-primary mr-2">5.</span><span class="step-instruction-copy"><span class="jp-unit">AIで生成した本文や</span><span class="jp-unit">イラストについて申告し、</span><span class="jp-unit">印刷費と受け取り額を見て</span><span class="jp-unit">価格を決めてから出版申請</span></span></li>
                 </ol>
             </div>
 
             <div class="text-center bg-accent/10 p-4 rounded-xl border border-accent/20">
                 <p class="text-sm text-gray-700 font-medium">
-                    早ければ2〜3日程度で審査が完了し、<br>Amazonの商品ページに掲載されます🙌<br>（審査期間はAmazon側の状況により変動します）<br>カテゴリーは「絵本」「3〜6歳向け児童書」など、内容に合ったものを選ぶと見つけてもらいやすくなります。
+                    <span class="jp-unit">AIで作った画像は</span><span class="jp-unit">表紙・本文ともに</span><span class="jp-unit">申告対象です。</span><br><span class="jp-unit">アイデア出しや校正だけに</span><span class="jp-unit">使い、本文・画像を</span><span class="jp-unit">自分で作った場合は</span><span class="jp-unit">申告不要です。</span><br><a class="underline text-primary" href="https://kdp.amazon.co.jp/ja_JP/help/topic/G200672390" target="_blank" rel="noopener noreferrer">KDPのAIコンテンツのルール</a> ・ <a class="underline text-primary" href="https://kdp.amazon.co.jp/ja_JP/royalty-calculator" target="_blank" rel="noopener noreferrer"><span class="jp-unit">印刷費・ロイヤリティを</span><span class="jp-unit">試算する</span></a>
                 </p>
             </div>
         </section>
 
         <section class="py-16 px-6 bg-gray-800 text-white text-center">
             <h2 class="text-2xl sm:text-3xl font-bold mb-8">
-                ⚠️ でも、正直にお伝えします。
+                <span class="jp-unit">⚠️ でも、</span><span class="jp-unit">正直にお伝えします。</span>
             </h2>
 
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-auto text-left">
-                ここまで読んで、「プロンプトが分かったから自分でもできそう！」と思ったかもしれません。<br><br>
+                <span class="jp-unit">ここまで読んで、</span><span class="jp-unit">「プロンプトが分かったから</span><span class="jp-unit">自分でもできそう！」と</span><span class="jp-unit">思ったかもしれません。</span><br><br>
                 でも実は…<br>
-                <strong class="text-white text-lg border-b-2 border-primary pb-1">「プロンプトを知っていること」と<br>「実際に継続して稼げること」は全く別物</strong><br>なんです。
+                <strong class="text-white text-lg border-b-2 border-primary pb-1"><span class="jp-unit">「プロンプトを</span><span class="jp-unit">知っていること」と</span><wbr><span class="jp-unit">「実際に継続して</span><span class="jp-unit">稼げること」は</span></strong><span class="jp-unit"><strong class="text-white text-lg border-b-2 border-primary pb-1">全く別物</strong>なんです。</span>
             </p>
 
             <ul class="text-left max-w-md mx-auto space-y-4 mb-8 bg-gray-700/50 p-6 rounded-2xl border border-gray-600">
                 <li class="flex items-start">
                     <span class="text-primary text-xl mr-3 shrink-0">🤔</span>
-                    <span class="text-gray-200 text-sm">どんなテーマ・キャラなら売れるの？</span>
+                    <span class="text-gray-200 text-sm"><span class="jp-unit">どんなテーマ・キャラなら</span><span class="jp-unit">売れるの？</span></span>
                 </li>
                 <li class="flex items-start">
                     <span class="text-primary text-xl mr-3 shrink-0">🤔</span>
-                    <span class="text-gray-200 text-sm">表紙やタイトルで選ばれるコツは？</span>
+                    <span class="text-gray-200 text-sm"><span class="jp-unit">表紙やタイトルで</span><span class="jp-unit">選ばれるコツは？</span></span>
                 </li>
                 <li class="flex items-start">
                     <span class="text-primary text-xl mr-3 shrink-0">🤔</span>
-                    <span class="text-gray-200 text-sm">1冊で終わらせず、継続して収入にするには？</span>
+                    <span class="text-gray-200 text-sm"><span class="jp-unit">1冊で終わらせず、</span><span class="jp-unit">継続して収入にするには？</span></span>
                 </li>
             </ul>
 
             <p class="text-gray-300 mb-12">
-                ここでつまずいて、諦めてしまう方がいちばん多いんです🥺
+                <span class="jp-unit">ここでつまずいて、</span><span class="jp-unit">諦めてしまう方が</span><span class="jp-unit">いちばん多いんです🥺</span>
             </p>
 
             <div class="bg-white text-gray-800 rounded-3xl p-6 sm:p-8 text-left relative mt-16 max-w-lg mx-auto shadow-2xl">
@@ -519,17 +582,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     💔 実は私も、大失敗だらけでした
                 </div>
                 <p class="text-sm sm:text-base leading-relaxed mt-4 mb-4">
-                    私自身、過去に自己流で副業に手を出し、<br>
-                    <strong class="text-red-500 text-lg highlight-marker">150万円ものお金を失う</strong><br>
-                    という痛い経験をしています。
+                    <span class="jp-unit">私自身、過去に</span><span class="jp-unit">自己流で副業に手を出し、</span><strong class="text-red-500 text-lg highlight-marker"><span class="jp-unit">150万円もの</span><span class="jp-unit">お金を失う</span></strong><span class="jp-unit">という痛い経験を</span><span class="jp-unit">しています。</span>
                 </p>
                 <p class="text-sm text-gray-600 mb-6 bg-gray-50 p-3 rounded-lg">
-                    「私には才能がないんだ…」とお布団の中で一人泣いた夜は数え切れません。
+                    <span class="jp-unit">「私には才能がないんだ…」と</span><span class="jp-unit">お布団の中で</span><span class="jp-unit">一人泣いた夜は</span><span class="jp-unit">数え切れません。</span>
                 </p>
                 <p class="text-sm sm:text-base leading-relaxed">
-                    そこから必死に試行錯誤し、ようやく見つけたのが<strong class="text-gray-800">「AIを賢く活用し、手堅くお家で収入を作るための『実践ノウハウと神テンプレート』」</strong>でした。<br><br>
-                    私と今のあなたの違いは、才能ではありません。<br>
-                    <strong class="text-primary font-bold">「成果が出る『型』を知っていて、<br>失敗を避ける方法を知っているかどうか」</strong><br>だけなんです。
+                    <span class="jp-unit">そこから必死に試行錯誤し、</span><span class="jp-unit">ようやく見つけたのが</span><strong class="text-gray-800"><span class="jp-unit">「AIを賢く活用し、</span><span class="jp-unit">手堅くお家で</span><span class="jp-unit">収入を作るための</span><span class="jp-unit">『実践ノウハウと</span><span class="jp-unit">神テンプレート』」</span></strong><span class="jp-unit">でした。</span><br><br>
+                    <span class="jp-unit">私と今のあなたの違いは、</span><span class="jp-unit">才能ではありません。</span><br>
+                    <strong class="text-primary font-bold"><span class="jp-unit">「成果が出る『型』を</span><span class="jp-unit">知っていて、</span><wbr><span class="jp-unit">失敗を避ける方法を</span></strong><span class="jp-unit"><strong class="text-primary font-bold">知っているかどうか」</strong>だけなんです。</span>
                 </p>
             </div>
         </section>
@@ -542,18 +603,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
 
             <div class="mt-4 bg-white p-5 xs:p-6 rounded-3xl shadow-md border border-brand-light">
-                <span class="text-[10px] font-bold text-brand-deep tracking-wider block mb-1">ノウハウを凝縮した限定デジタルブック</span>
+                <span class="text-[10px] font-bold text-brand-deep tracking-wider block mb-1"><span class="jp-unit">ノウハウを凝縮した</span><span class="jp-unit">限定デジタルブック</span></span>
                 <h3 class="serif-title text-lg xs:text-xl font-extrabold text-brand-dark leading-snug mb-1">
                     『AIマネタイズの教科書』
                 </h3>
-                <p class="text-[10px] text-gray-400 mb-5">公式LINEにお友だち登録していただいた方限定で<br>無料プレゼント中🎁</p>
+                <p class="text-[10px] text-gray-400 mb-5"><span class="jp-unit">公式LINEに</span><span class="jp-unit">お友だち登録していただいた</span><span class="jp-unit">方限定で</span><span class="jp-unit">無料プレゼント中🎁</span></p>
 
-                <div class="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-light bg-brand-peach/10 mb-5">
-                    <img src="https://i.imgur.com/6RposMA_d.webp?maxwidth=760&fidelity=grand"
-                         onerror="this.style.display='none';"
-                         alt="教科書プレゼントイメージ"
-                         class="w-full h-auto object-cover max-h-[160px]">
-                </div>
+                <div class="mb-5"><a href="https://mimatsu037.github.io/line-link/" target="_blank" rel="noopener noreferrer" aria-label="公式LINEでAIマネタイズの教科書を無料で受け取る" style="display:block;border-radius:16px;overflow:hidden;">
+                    <img src="assets/line-benefits-cta.jpg" alt="AIマネタイズの教科書｜公式LINEで無料で受け取る" style="display:block;width:100%;height:auto;" decoding="async">
+                </a></div>
 
                 <div class="text-left bg-brand-peach/50 p-4 rounded-2xl border border-brand-light space-y-3 mb-5">
                     <p class="text-xs font-bold text-brand-deep text-center mb-1 pb-2 border-b border-dashed border-brand-light">
@@ -562,7 +620,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <div class="space-y-2.5">
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-brand-accent">💎</span>
-                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第一章:</strong> いま一番始めやすいAIマネタイズ手法</p>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第一章:</strong> <span class="jp-unit">いま一番始めやすい</span><span class="jp-unit">AIマネタイズ手法</span></p>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-brand-accent">💎</span>
@@ -574,7 +632,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-brand-accent">💎</span>
-                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第四章:</strong> マネタイズのための生成AIツール3選</p>
+                            <p class="text-xs font-bold text-brand-dark"><strong class="text-brand-deep">第四章:</strong> <span class="jp-unit">マネタイズのための</span><span class="jp-unit">生成AIツール3選</span></p>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-brand-accent">💎</span>
@@ -584,33 +642,46 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
 
                 <p class="text-[11px] text-brand-dark leading-relaxed mb-5">
-                    150万円の損失からようやく掴み取った、<br>
-                    「寝かしつけ後の30分が"収入を生む時間"に変わる実践マニュアル」を一冊に詰め込みました。
+                    <span class="jp-unit">150万円の損失から</span><span class="jp-unit">ようやく掴み取った、</span><span class="jp-unit">「寝かしつけ後の30分が</span><span class="jp-unit">"収入を生む時間"に変わる</span><span class="jp-unit">実践マニュアル」を</span><span class="jp-unit">一冊に詰め込みました。</span>
                 </p>
 
                 <div class="bg-[#EEF9F1] border border-[#CDEBD3] p-4 rounded-2xl mb-5 text-left">
                     <span class="bg-[#06C755]/10 text-[#06C755] font-extrabold text-[9px] px-2 py-0.5 rounded-md">特別企画</span>
-                    <h4 class="text-xs font-bold text-brand-dark mt-1">希望者限定『AI収益化サポート会』の実施</h4>
+                    <h4 class="text-xs font-bold text-brand-dark mt-1"><span class="jp-unit">希望者限定</span><span class="jp-unit">『AI収益化サポート会』の</span><span class="jp-unit">実施</span></h4>
                     <p class="text-[10px] text-gray-500 mt-1 leading-relaxed">
-                        LINE読者様限定で、お家で安全に進められる特別なサポート会をご案内しています🌱
+                        <span class="jp-unit">LINE読者様限定で、</span><span class="jp-unit">お家で安全に進められる</span><span class="jp-unit">特別なサポート会を</span><span class="jp-unit">ご案内しています🌱</span>
                     </p>
                 </div>
 
-                <a href="https://mimatsu037.github.io/line-link/" target="_blank" rel="noopener noreferrer" class="pulse-btn block bg-gradient-to-r from-[#06C755] via-[#0ddb63] to-[#06C755] text-white rounded-2xl p-[18px] xs:p-5 shadow-md hover:shadow-lg transition-all group relative overflow-hidden">
-                    <div class="absolute -right-6 -bottom-6 w-16 h-16 bg-white/10 rounded-full"></div>
-                    <div class="flex items-center justify-center gap-2.5">
-                        <span class="text-xl xs:text-2xl">💬</span>
-                        <span class="font-extrabold tracking-wider text-xs xs:text-sm">公式LINEで無料で受け取る</span>
-                    </div>
-                    <p class="text-[9px] mt-1 text-white/95">※配布は期間限定です。お早めにお受け取りください</p>
-                </a>
+                <p class="text-[10px] text-gray-500">※配布は期間限定です。<br>お早めにお受け取りください</p>
             </div>
 
             <p class="text-[10px] text-gray-400 mt-5 leading-relaxed">
-                ※AIの進化に合わせて内容は今後アップデートする場合があります。<br>無料配布の内容・条件は予告なく変更されることがあります。
+                <span class="jp-unit">※AIの進化に合わせて</span><span class="jp-unit">内容は今後</span><span class="jp-unit">アップデートする場合があります。</span><br><span class="jp-unit">無料配布の内容・条件は</span><span class="jp-unit">予告なく変更されることがあります。</span>
             </p>
         </section>
 
+
+        <section id="openchat" aria-labelledby="openchat-title" class="py-10 px-6 bg-white text-center border-t border-brand-light">
+            <div class="bg-[#FEF6F3] p-5 rounded-3xl shadow-sm border border-brand-light">
+                <p class="text-xs font-bold text-brand-deep mb-2">Instagramだけでは伝えきれない</p>
+                <h2 id="openchat-title" class="serif-title text-xl font-extrabold text-brand-dark mb-3">AI×SNSの話を、<br>もっと詳しく</h2>
+                <p class="text-sm font-bold text-brand-dark mb-2">無料オープンチャット<br>「みな AI×SNS活用術」</p>
+                <p class="text-sm text-gray-600 mb-4"><span class="jp-unit">日々の気付きや</span><span class="jp-unit">インスタでは伝えきれない</span><span class="jp-unit">話をシェア！</span></p>
+                <div class="bg-white rounded-2xl p-4 text-left mb-4">
+                    <p class="text-sm font-bold text-brand-dark mb-2">オプチャで発信すること</p>
+                    <ul class="text-xs text-gray-600 space-y-2">
+                        <li>・AIの使い方・SNSの活用法</li>
+                        <li>・おうちワークのはじめ方</li>
+                        <li>・実際に試したこと・失敗談</li>
+                    </ul>
+                </div>
+                <a href="https://line.me/ti/g2/-iZ9LBnhq6PqtsV0tf52ID7_K5QNRmfn5Hqesg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer" aria-label="無料オープンチャット みな AI×SNS活用術に参加する" style="display:block;border-radius:16px;overflow:hidden;">
+                    <img src="assets/openchat-mina-portrait-floral.webp" alt="無料オープンチャット みな AI×SNS活用術に参加する" width="1360" height="765" style="display:block;width:100%;height:auto;" decoding="async" loading="lazy">
+                </a>
+                <p class="text-xs text-gray-600 mt-3"><span class="jp-unit">画像をタップすると</span><span class="jp-unit">オープンチャットが開きます。</span></p>
+            </div>
+        </section>
 
         <footer class="bg-white py-8 border-t border-gray-100 text-center">
             <a href="https://www.instagram.com/mina_ai_fukugyo/" rel="noopener noreferrer" target="_blank" class="inline-flex items-center justify-center text-gray-600 hover:text-primary transition-colors mb-4">
@@ -620,8 +691,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <p class="text-xs text-gray-500 mb-4">みな ｜ AI×SNSで在宅収入を叶える主婦</p>
 
             <p class="text-[11px] text-gray-500 leading-relaxed max-w-md mx-auto mb-5">
-                本ページの内容は手順の解説であり、収益を保証するものではありません。成果は個人の状況により異なります。<br><br>
-                外部サービス（Amazon KDP、ChatGPT、Canva、公式LINEなど）の条件・規約・料率は変更される場合があるため、利用前に各サービスの公式情報をご確認ください。
+                <span class="jp-unit">本ページの内容は</span><span class="jp-unit">手順の解説であり、</span><span class="jp-unit">収益を保証するものではありません。</span><br><span class="jp-unit">成果は個人の状況により</span><span class="jp-unit">異なります。</span><br><br>
+                <span class="jp-unit">外部サービス</span><span class="jp-unit">（Amazon KDP、ChatGPT、Canva、公式LINEなど）の</span><span class="jp-unit">条件・規約・料率は</span><span class="jp-unit">変更される場合があるため、</span><span class="jp-unit">利用前に各サービスの</span><span class="jp-unit">公式情報をご確認ください。</span>
             </p>
 
             <nav class="flex items-center justify-center gap-3 text-xs text-gray-500 mb-5">
@@ -639,8 +710,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     <script>
         function copyPrompt(elementId) {
-            const textToCopy = document.getElementById(elementId).innerText;
+            const textToCopy = document.getElementById(elementId).textContent;
             const toast = document.getElementById('copyToast');
+
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                fallbackCopyTextToClipboard(textToCopy, toast);
+                return;
+            }
 
             navigator.clipboard.writeText(textToCopy).then(() => {
                 toast.style.display = 'flex';
